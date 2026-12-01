@@ -49,7 +49,7 @@
     /* ---------- Trailforks maps: load only when the Itinerary is opened ---------- */
     var mapsLoaded = false;
     function loadMaps() {
-        if (mapsLoaded || !root.querySelector('.TrailforksWidgetTrail')) return;
+        if (mapsLoaded || !root.querySelector('.TrailforksWidgetTrail, .TrailforksWidgetRidelog')) return;
         mapsLoaded = true;
         window.widgetCheck = false;
         var r = document.createElement('script');
@@ -136,7 +136,7 @@
                 Array.prototype.forEach.call(days, function (o) { if (o !== d) o.removeAttribute('open'); });
                 var s = d.querySelector('summary');
                 // wait for the iframe to resize, then bring the day's header into view if it scrolled away
-                // (the anchor sits 90px above the title so a sticky site header can't cover it)
+                // (the anchor sits 140px above the title so the site's fixed header can't cover it)
                 setTimeout(function () {
                     if (!s || !s.getBoundingClientRect) return;
                     var a = d.querySelector('.ddt-scroll-anchor');
@@ -144,6 +144,7 @@
                         a = document.createElement('span');
                         a.className = 'ddt-scroll-anchor';
                         a.setAttribute('aria-hidden', 'true');
+                        a.style.top = '-140px'; // the site's fixed header is ~122px tall
                         d.appendChild(a);
                     }
                     a.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
