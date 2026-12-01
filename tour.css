@@ -1,0 +1,567 @@
+
+
+body { margin: 0; padding: 0; background: transparent; }
+
+#ddt-tour * { box-sizing: border-box; }
+
+#ddt-tour {
+    font-family: 'Lora', Georgia, serif;
+    max-width: 640px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    overflow: hidden;
+    color: #2c2c2c;
+    line-height: 1.5;
+}
+
+/* Tab Bar */
+#ddt-tour .ddt-tab-bar {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px 0;
+    background: #fafafa;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+#ddt-tour .ddt-tab-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #888;
+    border-radius: 8px 8px 0 0;
+    transition: color 0.2s, background 0.2s;
+    text-align: center;
+    position: relative;
+    line-height: 1.4;
+}
+
+#ddt-tour .ddt-tab-btn:hover {
+    color: rgb(204, 108, 29);
+    background: rgba(204, 108, 29, 0.05);
+}
+
+#ddt-tour .ddt-tab-btn.ddt-active {
+    color: rgb(204, 108, 29) !important;
+    background: #fff !important;
+    border: 1px solid #e8e8e8;
+    border-bottom: 2px solid #fff;
+    margin-bottom: -1px;
+    font-weight: 700;
+}
+
+/* Headings */
+#ddt-tour h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: rgb(var(--ddt-rgb));
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(var(--ddt-rgb), 0.15);
+    line-height: 1.3;
+}
+
+#ddt-tour h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #444;
+    margin: 0 0 16px;
+    line-height: 1.3;
+}
+
+/* H2 Row with pills */
+#ddt-tour .ddt-h2-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(var(--ddt-rgb), 0.15);
+    gap: 12px;
+}
+
+#ddt-tour .ddt-h2-row h2 {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+#ddt-tour .ddt-h2-pills {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+#ddt-tour .ddt-h2-pill {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+#ddt-tour .ddt-h2-pill.ddt-orange {
+    background: rgb(204, 108, 29);
+    color: #fff;
+}
+
+#ddt-tour .ddt-h2-pill.ddt-muted {
+    background: rgba(var(--ddt-rgb), 0.1);
+    color: rgb(var(--ddt-rgb));
+}
+
+#ddt-tour .ddt-h2-pill i {
+    font-size: 11px;
+}
+
+/* Tab Content */
+#ddt-tour .ddt-tab-content {
+    display: none;
+    padding: 28px;
+}
+
+#ddt-tour .ddt-tab-content.ddt-active {
+    display: block;
+}
+
+#ddt-tour .ddt-tab-content p {
+    line-height: 1.72;
+    margin-bottom: 14px;
+    font-size: 15.5px;
+}
+
+/* Info Blocks */
+#ddt-tour .ddt-info-blocks {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+#ddt-tour .ddt-info-block {
+    flex: 1;
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+#ddt-tour .ddt-info-block-left {
+    background: rgb(var(--ddt-rgb));
+    color: #fff;
+}
+
+#ddt-tour .ddt-info-block-right {
+    background: rgba(var(--ddt-rgb), 0.12);
+    color: #2c2c2c;
+}
+
+#ddt-tour .ddt-ib-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+#ddt-tour .ddt-ib-row i {
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+#ddt-tour .ddt-info-block-left .ddt-ib-row i {
+    color: rgba(255,255,255,0.7);
+}
+
+#ddt-tour .ddt-info-block-right .ddt-ib-row i {
+    color: rgb(var(--ddt-rgb));
+}
+
+#ddt-tour .ddt-ib-row b {
+    font-weight: 600;
+}
+
+#ddt-tour .ddt-book-now-row {
+    text-align: right;
+    margin-top: -4px;
+    margin-bottom: 8px;
+}
+
+#ddt-tour .ddt-book-now-btn {
+    display: inline-block;
+    background: rgb(204, 108, 29);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+#ddt-tour .ddt-book-now-btn:hover {
+    background: rgb(224, 128, 39);
+}
+
+/* Callout */
+#ddt-tour .ddt-callout {
+    background: #f9f9f6;
+    border-left: 3px solid rgb(var(--ddt-rgb));
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: #555;
+    margin: 16px 0;
+}
+
+#ddt-tour .ddt-callout b {
+    color: rgb(var(--ddt-rgb));
+}
+
+/* Accordion */
+#ddt-tour details {
+    border-bottom: 1px solid #eee;
+    margin-bottom: 8px;
+}
+
+#ddt-tour details summary {
+    list-style: none;
+    position: relative;
+    padding: 14px 16px 14px 40px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+#ddt-tour details summary:hover {
+    background: rgba(204, 108, 29, 0.04);
+}
+
+#ddt-tour details summary::-webkit-details-marker { display: none; }
+#ddt-tour details summary::marker { display: none; content: ''; }
+
+#ddt-tour details summary::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid rgb(204, 108, 29);
+    border-bottom: 2px solid rgb(204, 108, 29);
+    transform: translateY(-50%) rotate(-45deg);
+    transition: transform 0.3s ease;
+}
+
+#ddt-tour details[open] summary::before {
+    transform: translateY(-65%) rotate(45deg);
+}
+
+#ddt-tour details summary b {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+#ddt-tour .ddt-day-body {
+    padding: 0 16px 16px;
+}
+
+#ddt-tour .ddt-time-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgb(204, 108, 29);
+    margin: 18px 0 8px;
+    display: block;
+}
+
+#ddt-tour .ddt-stats-line {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgb(var(--ddt-rgb));
+    background: rgba(var(--ddt-rgb), 0.08);
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin-top: 12px;
+    display: inline-block;
+}
+
+/* Price Cards */
+#ddt-tour .ddt-price-card {
+    border-left: 3px solid rgb(204, 108, 29);
+    background: #fafafa;
+    border-radius: 0 8px 8px 0;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+}
+
+#ddt-tour .ddt-price-main {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+#ddt-tour .ddt-price-main i {
+    color: rgb(204, 108, 29);
+    width: 20px;
+}
+
+#ddt-tour .ddt-price-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: rgb(204, 108, 29);
+}
+
+#ddt-tour .ddt-price-sub {
+    font-size: 13.5px;
+    color: #888;
+    margin-top: 6px;
+    padding-left: 28px;
+}
+
+/* Date Pills */
+#ddt-tour .ddt-date-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+}
+
+#ddt-tour .ddt-date-pill {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 24px;
+    background: rgba(var(--ddt-rgb), 0.08);
+    color: rgb(var(--ddt-rgb));
+    border: 1px solid rgba(var(--ddt-rgb), 0.15);
+}
+
+#ddt-tour .ddt-date-group {
+    margin-bottom: 12px;
+}
+
+#ddt-tour .ddt-date-month {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #999;
+    display: block;
+    margin-bottom: 6px;
+}
+
+#ddt-tour .ddt-date-group .ddt-date-list {
+    margin: 0;
+}
+
+
+
+/* Includes text */
+#ddt-tour .ddt-includes-card {
+    background: rgba(var(--ddt-rgb), 0.03);
+    border-left: 3px solid rgb(var(--ddt-rgb));
+    border-radius: 0 10px 10px 0;
+    padding: 18px 22px;
+    margin: 20px 0 12px;
+}
+
+#ddt-tour .ddt-includes-card h3 {
+    margin: 0 0 12px;
+    color: rgb(var(--ddt-rgb));
+}
+
+#ddt-tour .ddt-includes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#ddt-tour .ddt-includes-list li {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(var(--ddt-rgb), 0.1);
+    color: rgb(var(--ddt-rgb));
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#ddt-tour .ddt-includes-list li i {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+#ddt-tour .ddt-private-card {
+    background: #fafafa;
+    border-left: 3px solid rgb(204, 108, 29);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+#ddt-tour .ddt-private-card a {
+    color: rgb(204, 108, 29);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#ddt-tour .ddt-private-card a:hover {
+    text-decoration: underline;
+}
+
+#ddt-tour .ddt-includes-text {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin: 12px 0 4px;
+}
+
+/* Trailforks widget iframe fix — iframeResizer collapses height */
+#ddt-tour .TrailforksWidgetTrail iframe,
+#ddt-tour .TrailforksWidgetRidelog iframe {
+    min-height: 350px !important;
+    width: 100%;
+}
+
+/* Date pills: month colors */
+#ddt-tour .ddt-month-may {
+    background: rgba(34, 139, 34, 0.08);
+    color: rgb(34, 120, 34);
+    border-color: rgba(34, 139, 34, 0.18);
+}
+#ddt-tour .ddt-month-jun {
+    background: rgba(50, 130, 180, 0.08);
+    color: rgb(40, 110, 160);
+    border-color: rgba(50, 130, 180, 0.18);
+}
+#ddt-tour .ddt-month-jul {
+    background: rgba(204, 108, 29, 0.08);
+    color: rgb(180, 90, 20);
+    border-color: rgba(204, 108, 29, 0.18);
+}
+#ddt-tour .ddt-month-aug {
+    background: rgba(160, 60, 120, 0.08);
+    color: rgb(140, 50, 100);
+    border-color: rgba(160, 60, 120, 0.18);
+}
+#ddt-tour .ddt-month-sep {
+    background: rgba(120, 80, 40, 0.08);
+    color: rgb(110, 70, 35);
+    border-color: rgba(120, 80, 40, 0.18);
+}
+#ddt-tour .ddt-month-oct {
+    background: rgba(155, 75, 20, 0.08);
+    color: rgb(140, 65, 15);
+    border-color: rgba(155, 75, 20, 0.18);
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+    #ddt-tour .ddt-tab-content { padding-left: 36px; padding-right: 36px; }
+}
+
+@media (max-width: 600px) {
+    #ddt-tour .ddt-tab-bar { padding: 10px 8px 0; gap: 2px; }
+    #ddt-tour .ddt-tab-btn { font-size: 12px; letter-spacing: 0.4px; padding: 10px 4px; white-space: nowrap; }
+    #ddt-tour .ddt-label-long { display: none; }
+    #ddt-tour .ddt-label-short { display: inline; }
+    #ddt-tour .ddt-tab-content { padding: 20px 14px; }
+    #ddt-tour .ddt-info-blocks { flex-direction: column; }
+    #ddt-tour .ddt-h2-row { flex-wrap: wrap; }
+    #ddt-tour .ddt-h2-pills { gap: 6px; }
+    #ddt-tour .ddt-h2-pill { font-size: 11px; padding: 4px 10px; }
+}
+
+/* ---- Added Dec 2026 ---- */
+
+/* Short tab label shows on phones only */
+#ddt-tour .ddt-label-short { display: none; }
+
+/* Keyboard focus */
+#ddt-tour .ddt-tab-btn:focus-visible,
+#ddt-tour details summary:focus-visible,
+#ddt-tour .ddt-book-now-btn:focus-visible {
+    outline: 2px solid rgb(204, 108, 29);
+    outline-offset: 2px;
+}
+
+/* Inline SVG icons (replace the Font Awesome web font) */
+#ddt-tour i.ddt-icon { font-style: normal; display: inline-block; line-height: 1; }
+#ddt-tour i.ddt-icon svg {
+    height: 1em;
+    width: auto;
+    max-width: 1.25em;
+    vertical-align: -0.125em;
+    fill: currentColor;
+    overflow: visible;
+}
+
+/* Book Now near the top of the Overview */
+#ddt-tour .ddt-book-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: -6px 0 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    color: #666;
+}
+#ddt-tour .ddt-book-top .ddt-book-now-btn { padding: 8px 18px; font-size: 12px; flex-shrink: 0; }
+
+@media (max-width: 600px) {
+    #ddt-tour .ddt-label-long { display: none; }
+    #ddt-tour .ddt-label-short { display: inline; }
+    #ddt-tour .ddt-book-top { margin-top: -4px; }
+}
+
+#ddt-tour .ddt-book-top small { display: block; font-size: 11px; color: #999; margin-top: 2px; }
+
+/* Leave room for the site's header when an opened day scrolls into view */
+#ddt-tour details { position: relative; }
+#ddt-tour .ddt-scroll-anchor { position: absolute; top: -90px; left: 0; width: 1px; height: 1px; pointer-events: none; }
